@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>N&J | Wedding Invitation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400;600&family=Noto+Sans+TC:wght@300;400;500&display=swap');
+        
+        body { 
+            font-family: 'Noto Sans TC', sans-serif; 
+            background-color: #faf7f5; 
+            background-image: linear-gradient(rgba(250, 247, 245, 0.88), rgba(250, 247, 245, 0.88)), url('https://i.postimg.cc/ZYMFmDP1/0J7A-91.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: #4a4a4a; 
+            overflow-x: hidden;
+        }
+        h1, h2, h3 { font-family: 'Noto Serif TC', serif; }
+        .bg-cream { background-color: #fdfaf8; }
+        .text-wedding { color: #8c7366; }
+        .border-wedding { border-color: #d4c4b7; }
+        
+        .wedding-photo { 
+            width: 100%; 
+            height: auto; 
+            border-radius: 1rem; 
+            box-shadow: 0 10px 25px -5px rgba(140, 115, 102, 0.15); 
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .wedding-photo:hover {
+            transform: scale(1.01);
+        }
+        .sticky-header { 
+            backdrop-filter: blur(12px); 
+            background-color: rgba(250, 247, 245, 0.85); 
+        }
+        .text-preserve { 
+            white-space: pre-line; 
+            line-height: 2.2; 
+        }
+        #particleCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 0;
+        }
+    </style>
+</head>
+<body class="pt-28 pb-12 px-3 sm:px-4 relative">
+
+    <!-- Background Petals Animation Canvas -->
+    <canvas id="particleCanvas"></canvas>
+
+    <!-- Hidden Iframe for Google Form Seamless Submission -->
+    <iframe name="hidden_iframe" id="hidden_iframe" style="display:none;" onload="if(submitted){ showThankYou(); }"></iframe>
+
+    <header class="sticky-header fixed top-0 left-0 w-full z-50 border-b border-stone-200/70 shadow-sm transition-all duration-300">
+        <div class="max-w-4xl mx-auto flex justify-between items-center px-4 py-3">
+            <div class="flex flex-col items-start gap-0.5">
+                <span class="text-xl font-bold text-wedding tracking-tighter leading-none">N&J</span>
+                <div id="countdown" class="text-[11px] font-mono text-stone-500 font-medium">載入中...</div>
+            </div>
+            <nav class="flex gap-3 md:gap-5 text-xs md:text-sm font-light text-stone-600">
+                <a href="#schedule" class="hover:text-wedding transition-colors">💍 流程</a>
+                <a href="#transport" class="hover:text-wedding transition-colors">📍 交通</a>
+                <a href="#dresscode" class="hover:text-wedding transition-colors">👗 服裝</a>
+                <a href="#rsvp" class="hover:text-wedding transition-colors font-medium text-wedding">💌 RSVP</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="max-w-xl mx-auto bg-white/90 backdrop-blur-sm p-6 sm:p-10 md:p-12 rounded-2xl shadow-sm border border-stone-100 relative z-10">
+        
+        <!-- Wedding Photo Banner -->
+        <div class="mb-10 overflow-hidden rounded-xl shadow-md">
+            <img id="mainPhoto" src="https://i.postimg.cc/ZYMFmDP1/0J7A-91.jpg" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80';" alt="我們的婚紗照" class="wedding-photo">
+        </div>
+
+        <h1 class="text-2xl sm:text-3xl text-wedding text-center font-semibold mb-8 tracking-wide">N&J Wedding Invitation 邀請函</h1>
+
+        <div class="text-preserve text-stone-700 mb-10 text-center text-base sm:text-lg font-light leading-relaxed">
+Hello 🤍
+在漫長的人生旅途中，
+我們慢慢走向彼此，
+也即將迎來屬於我們最重要的一天。
+
+謝謝曾經出現在我們生命中的每一位你，
+那些陪伴、關心與溫暖的日常，
+都讓我們成為更完整的自己。
+
+現在，我們想誠摯地邀請你，
+一同見證這份愛與承諾，
+一起走進我們人生的新篇章 ✨
+
+婚禮不只是儀式，
+更是想與重要的人分享的幸福時刻。
+因為有你們的到來，
+這一天才會變得更加完整且珍貴。
+
+為了讓當天流程更順利進行，
+請協助填寫以下資訊，方便我們安排座位與相關事宜。
+每一份回覆，對我們而言都非常重要。
+
+謝謝你願意撥空閱讀與填寫，
+也謝謝一路以來的陪伴與祝福 💌
+
+期待在那一天，
+與你一起留下最溫柔的回憶。
+        </div>
+
+        <section id="schedule" class="pt-8 mb-16 border-t border-stone-100">
+            <div class="text-2xl sm:text-3xl text-wedding text-center font-semibold mb-6">📅 2027.09.11 (六)</div>
+            <h2 class="text-sm text-stone-500 text-center font-light mb-6 uppercase tracking-widest">💍 Schedule / 婚禮流程</h2>
+            <div class="p-6 bg-cream rounded-xl border border-wedding/40 text-center space-y-4 shadow-sm">
+                <div class="border-b border-wedding/20 pb-3">
+                    <p class="font-bold text-wedding text-lg">09:30</p>
+                    <p class="text-stone-700">文定儀式 (Engagement)</p>
+                </div>
+                <div class="border-b border-wedding/20 pb-3">
+                    <p class="font-bold text-wedding text-lg">11:00</p>
+                    <p class="text-stone-700">證婚儀式 (Ceremony)</p>
+                </div>
+                <div>
+                    <p class="font-bold text-wedding text-lg">12:30</p>
+                    <p class="text-stone-700">午宴開席 (Banquet)</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="transport" class="pt-8 mb-16 border-t border-stone-100">
+            <h2 class="text-2xl text-wedding text-center font-semibold mb-8">📍 Venue / 交通資訊</h2>
+            <div class="mb-6 text-center text-stone-800 font-medium text-lg leading-relaxed">
+                台北萬豪酒店 (Taipei Marriott Hotel)<br>
+                <span class="text-sm font-normal text-stone-600">台北市中山區樂群二路199號</span>
+            </div>
+            <div class="space-y-3 text-sm text-left mb-6">
+                <div class="p-4 bg-stone-50 rounded-lg border border-stone-100">
+                    <p class="font-bold text-wedding mb-1">🚇 捷運 (MRT)</p>
+                    <p class="text-stone-600">文湖線「劍南路站」3號出口步行約 5 分鐘</p>
+                </div>
+                <div class="p-4 bg-stone-50 rounded-lg border border-stone-100">
+                    <p class="font-bold text-wedding mb-1">🚌 公車 (Bus)</p>
+                    <p class="text-stone-600">搭乘 21、28、208、222、247、267、287 至「劍南路站」</p>
+                </div>
+                <div class="p-4 bg-stone-50 rounded-lg border border-stone-100">
+                    <p class="font-bold text-wedding mb-1">✈️ 機場 (Airport)</p>
+                    <p class="text-stone-600">桃園國際機場 (TPE) 搭乘計程車車程約 40 分鐘</p>
+                </div>
+                <div class="p-4 bg-stone-50 rounded-lg border border-stone-100">
+                    <p class="font-bold text-wedding mb-1">🚗 自行開車 (Driving)</p>
+                    <p class="text-stone-600">台北萬豪酒店提供與會賓客停車服務</p>
+                </div>
+            </div>
+            <div class="text-center">
+                <a href="https://maps.google.com/?q=台北萬豪酒店" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-stone-100 text-stone-700 px-6 py-2.5 rounded-lg text-sm font-medium hover:bg-stone-200 transition">
+                    🗺️ 開啟 Google 地圖導航
+                </a>
+            </div>
+        </section>
+
+        <section id="dresscode" class="pt-8 mb-12 border-t border-stone-100">
+            <h2 class="text-2xl text-wedding text-center font-semibold mb-6">👗 Dress Code / 服裝建議</h2>
+            <div class="p-6 bg-stone-50 rounded-xl border border-stone-100">
+                <p class="text-center text-stone-700 mb-6">邀請您以「正式著裝 (Formal)」出席，建議色系：</p>
+                <div class="grid grid-cols-3 md:grid-cols-5 gap-3 text-center text-xs text-stone-600">
+                    <div>
+                        <div class="w-12 h-12 sm:w-14 sm:h-14 mx-auto rounded-full bg-[#FFFFFF] mb-2 border border-stone-300 shadow-sm"></div>
+                        白色
+                    </div>
+                    <div>
+                        <div class="w-12 h-12 sm:w-14 sm:h-14 mx-auto rounded-full bg-[#EADDCA] mb-2 shadow-inner"></div>
+                        奶茶色
+                    </div>
+                    <div>
+                        <div class="w-12 h-12 sm:w-14 sm:h-14 mx-auto rounded-full bg-[#C5B396] mb-2 shadow-inner"></div>
+                        拿鐵色
+                    </div>
+                    <div>
+                        <div class="w-12 h-12 sm:w-14 sm:h-14 mx-auto rounded-full bg-[#A57C58] mb-2 shadow-inner"></div>
+                        大地棕
+                    </div>
+                    <div>
+                        <div class="w-12 h-12 sm:w-14 sm:h-14 mx-auto rounded-full bg-[#8E7969] mb-2 shadow-inner"></div>
+                        暖灰色
+                    </div>
+                </div>
+            </div>
+            
+            <div id="lineInfo" class="text-center bg-cream p-6 rounded-xl border border-wedding/30 mt-8">
+                <p class="text-stone-800 font-medium">We also have a LINE@ for wedding updates 🤍</p>
+                <p class="text-xs text-stone-500 mt-1">（交通、座位、最新資訊與婚紗小分享）</p>
+                <a href="https://lin.ee/SfWp0J1" target="_blank" rel="noopener noreferrer" class="inline-block bg-[#8c7366] text-white px-8 py-3 rounded-lg font-bold shadow hover:bg-[#7a6458] transition mt-4">
+                    🔗 加入 LINE@
+                </a>
+                <p class="text-stone-600 mt-3 text-xs font-mono">LINE ID：@870vyayj</p>
+            </div>
+        </section>
+
+        <section id="rsvp" class="pt-8 border-t border-stone-100">
+            <h2 class="text-2xl text-wedding text-center font-semibold mb-6">💌 RSVP 出席回覆</h2>
+            
+            <form id="rsvpForm" action="https://docs.google.com/forms/d/e/1FAIpQLSfe_cq4dZ8PjwdNM4S40-iF6ht7A_-BD8YKMzvPWsb1PM3doA/formResponse" method="POST" target="hidden_iframe" class="space-y-5" onsubmit="return handleFormSubmit(event)">
+                
+                <div id="formContent" class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-stone-700 mb-1">總出席人數</label>
+                        <select id="totalAttendees" name="entry.733797279" class="w-full p-3 border border-stone-200 rounded-lg focus:outline-none focus:border-[#8c7366]" onchange="updateDynamicFields()" required>
+                            <option value="1">1 位</option>
+                            <option value="2">2 位</option>
+                            <option value="3">3 位</option>
+                            <option value="4">4 位</option>
+                            <option value="5">5 位</option>
+                            <option value="6">6 位</option>
+                            <option value="7">7 位</option>
+                            <option value="8">8 位</option>
+                            <option value="9">9 位</option>
+                            <option value="10">10 位</option>
+                        </select>
+                    </div>
+
+                    <!-- Dynamic Guest Name Container -->
+                    <div id="nameFieldsContainer"></div>
+
+                    <!-- Hidden Consolidated Entry for Guest Names -->
+                    <input type="hidden" id="entry_guest_names" name="entry.680792086" value="">
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-stone-700 mb-1">聯絡電話</label>
+                            <input type="tel" name="entry.421418752" class="w-full p-3 border border-stone-200 rounded-lg focus:outline-none focus:border-[#8c7366]" placeholder="0912345678" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-stone-700 mb-1">與新人關係</label>
+                            <select name="entry.1387496334" class="w-full p-3 border border-stone-200 rounded-lg focus:outline-none focus:border-[#8c7366]" required>
+                                <optgroup label="【親友】">
+                                    <option value="新郎親友">新郎親友</option>
+                                    <option value="新娘親友">新娘親友</option>
+                                </optgroup>
+                                <optgroup label="【同事】">
+                                    <option value="新郎同事">新郎同事</option>
+                                    <option value="新娘同事">新娘同事</option>
+                                </optgroup>
+                                <optgroup label="【同學】">
+                                    <option value="新郎同學">新郎同學</option>
+                                    <option value="新娘同學">新娘同學</option>
+                                </optgroup>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-stone-700 mb-1">是否需要寄送電子喜帖？</label>
+                        <select id="eInvite" name="entry.698396117" class="w-full p-3 border border-stone-200 rounded-lg focus:outline-none focus:border-[#8c7366]" onchange="toggleContact()" required>
+                            <option value="不需要電子喜帖">不需要電子喜帖</option>
+                            <option value="需要電子喜帖">需要電子喜帖</option>
+                        </select>
+                    </div>
+                    
+                    <div id="contactInfo" class="hidden">
+                        <label class="block text-sm font-medium text-stone-700 mb-1">聯絡方式 (Email / LINE ID / IG ID)</label>
+                        <input type="text" name="entry.1290896773" id="contactInput" class="w-full p-3 border border-stone-200 rounded-lg focus:outline-none focus:border-[#8c7366]" placeholder="方便為您傳送電子喜帖">
+                    </div>
+
+                    <div class="pt-2">
+                        <label class="block text-sm font-bold text-wedding mb-2">🍽️ 飲食統計</label>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-medium text-stone-600 mb-1">葷食人數</label>
+                                <select id="meatCount" name="entry.1558246768" class="w-full p-3 border border-stone-200 rounded-lg focus:outline-none focus:border-[#8c7366]" onchange="updateVegCount()"></select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-stone-600 mb-1">素食人數</label>
+                                <input type="text" id="vegCount" name="entry.822480690" class="w-full p-3 bg-stone-100 border border-stone-200 rounded-lg text-stone-600 font-medium" readonly>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Special Needs Checkbox Container -->
+                    <div id="specialNeedsInputsContainer"></div>
+
+                    <div class="space-y-3 pt-4 border-t border-stone-100">
+                        <label class="block text-sm font-medium text-stone-700 mb-1">SPECIAL NEEDS 特殊需求</label>
+                        
+                        <div class="flex items-center gap-3">
+                            <input type="checkbox" id="childSeatCheck" onchange="toggleSpecial('childSeat')" class="w-4 h-4 text-[#8c7366] rounded focus:ring-0 cursor-pointer">
+                            <label for="childSeatCheck" class="text-sm text-stone-700 cursor-pointer">需要兒童安全座椅</label>
+                        </div>
+                        <select id="childSeatQty" class="hidden w-full p-2.5 border border-stone-200 rounded-lg text-sm focus:outline-none focus:border-[#8c7366]">
+                            <option value="1">1 個</option>
+                            <option value="2">2 個</option>
+                            <option value="3">3 個</option>
+                            <option value="4">4 個</option>
+                            <option value="5">5 個</option>
+                        </select>
+
+                        <div class="flex items-center gap-3">
+                            <input type="checkbox" id="wheelchairCheck" onchange="toggleSpecial('wheelchair')" class="w-4 h-4 text-[#8c7366] rounded focus:ring-0 cursor-pointer">
+                            <label for="wheelchairCheck" class="text-sm text-stone-700 cursor-pointer">需要輪椅空間安排</label>
+                        </div>
+                        <select id="wheelchairQty" class="hidden w-full p-2.5 border border-stone-200 rounded-lg text-sm focus:outline-none focus:border-[#8c7366]">
+                            <option value="1">1 個</option>
+                            <option value="2">2 個</option>
+                            <option value="3">3 個</option>
+                            <option value="4">4 個</option>
+                            <option value="5">5 個</option>
+                        </select>
+                    </div>
+
+                    <div class="pt-3 border-t border-stone-100">
+                        <label class="block text-sm font-medium text-stone-700 mb-1">給尚霖&念真的祝福</label>
+                        <textarea id="blessingInput" name="entry.1582794492" class="w-full p-3 border border-stone-200 rounded-lg focus:outline-none focus:border-[#8c7366]" rows="3" placeholder="想對新人說的話..."></textarea>
+                    </div>
+                    
+                    <button type="submit" class="w-full bg-[#8c7366] text-white py-4 rounded-xl font-bold hover:bg-[#7a6458] active:scale-[0.99] transition shadow-md mt-4">
+                        送出表單
+                    </button>
+                </div>
+            </form>
+
+            <div id="thankYouMessage" class="hidden text-center p-8 sm:p-12 bg-cream rounded-xl border border-wedding/40 mt-4 space-y-4">
+                <div class="text-3xl">🤍</div>
+                <div class="text-xl font-semibold text-wedding">收到您的回覆囉！</div>
+                <p class="text-stone-600 text-sm leading-relaxed">感謝您的耐心填寫，非常期待在婚禮當天與您相見！</p>
+                <div class="pt-4 border-t border-wedding/20 text-xs text-stone-500 space-y-2">
+                    <p>若您想重新確認或修改回覆，亦可開啟原始 Google 表單：</p>
+                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSfe_cq4dZ8PjwdNM4S40-iF6ht7A_-BD8YKMzvPWsb1PM3doA/viewform" target="_blank" rel="noopener noreferrer" class="inline-block text-wedding font-medium underline hover:text-stone-700">
+                        🔗 開啟官方 Google 表單
+                    </a>
+                </div>
+            </div>
+        </section>
+        
+        <div class="text-center mt-12 text-stone-400 text-xs italic">
+            <p>Thank you for being part of our story.</p>
+        </div>
+    </main>
+
+    <script>
+        let submitted = false;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            updateDynamicFields();
+        });
+
+        function updateDynamicFields() {
+            const count = parseInt(document.getElementById('totalAttendees').value) || 1;
+            const container = document.getElementById('nameFieldsContainer');
+            
+            const existingInputs = container.querySelectorAll('input');
+            const savedValues = Array.from(existingInputs).map(input => input.value);
+
+            let html = '<label class="block text-sm font-medium text-stone-700 mb-1">出席賓客姓名</label>';
+            for(let i = 1; i <= count; i++) {
+                const val = savedValues[i - 1] || '';
+                html += `<input type="text" data-guest-idx="${i}" value="${val}" class="w-full p-3 mb-2 border border-stone-200 rounded-lg focus:outline-none focus:border-[#8c7366]" placeholder="姓名 ${i}" required>`;
+            }
+            container.innerHTML = html;
+            updateVegCount();
+        }
+
+        function toggleSpecial(id) {
+            const check = document.getElementById(id + 'Check');
+            const select = document.getElementById(id + 'Qty');
+            if(check.checked) {
+                select.classList.remove('hidden');
+            } else {
+                select.classList.add('hidden');
+            }
+        }
+
+        function updateVegCount() {
+            const total = parseInt(document.getElementById('totalAttendees').value) || 1;
+            const meatSelect = document.getElementById('meatCount');
+            const vegInput = document.getElementById('vegCount');
+            const currentMeat = parseInt(meatSelect.value) || 0;
+            
+            meatSelect.innerHTML = '';
+            for(let i = 0; i <= total; i++) {
+                meatSelect.innerHTML += `<option value="${i}" ${i === currentMeat ? 'selected' : ''}>${i} 位</option>`;
+            }
+            
+            const selectedMeat = parseInt(meatSelect.value) || 0;
+            vegInput.value = total - selectedMeat;
+        }
+
+        function toggleContact() {
+            const val = document.getElementById('eInvite').value;
+            const container = document.getElementById('contactInfo');
+            const input = document.getElementById('contactInput');
+            if(val === '需要電子喜帖') {
+                container.classList.remove('hidden');
+                input.setAttribute('required', 'required');
+            } else {
+                container.classList.add('hidden');
+                input.removeAttribute('required');
+                input.value = '';
+            }
+        }
+
+        function handleFormSubmit(e) {
+            const form = document.getElementById('rsvpForm');
+            if (!form.checkValidity()) {
+                form.reportValidity();
+                if (e) e.preventDefault();
+                return false;
+            }
+
+            // 1. 整理賓客姓名 (Consolidate Guest Names into hidden input)
+            const guestInputs = document.querySelectorAll('#nameFieldsContainer input');
+            let namesArr = [];
+            guestInputs.forEach((inp) => {
+                if (inp.value.trim()) {
+                    namesArr.push(inp.value.trim());
+                }
+            });
+            const consolidatedNames = namesArr.join(', ') || '賓客';
+            document.getElementById('entry_guest_names').value = consolidatedNames;
+
+            // 2. 特殊需求動態欄位設定 (Special Needs Checkboxes)
+            const specialContainer = document.getElementById('specialNeedsInputsContainer');
+            specialContainer.innerHTML = '';
+
+            const childSeatCheck = document.getElementById('childSeatCheck');
+            const childSeatQty = document.getElementById('childSeatQty');
+            if (childSeatCheck && childSeatCheck.checked) {
+                const opt1 = document.createElement('input');
+                opt1.type = 'hidden'; 
+                opt1.name = 'entry.1472444083'; 
+                opt1.value = '需要兒童安全座椅';
+                specialContainer.appendChild(opt1);
+                
+                childSeatQty.setAttribute('name', 'entry.1306929742');
+            } else {
+                childSeatQty.removeAttribute('name');
+            }
+
+            const wheelchairCheck = document.getElementById('wheelchairCheck');
+            const wheelchairQty = document.getElementById('wheelchairQty');
+            if (wheelchairCheck && wheelchairCheck.checked) {
+                const opt2 = document.createElement('input');
+                opt2.type = 'hidden'; 
+                opt2.name = 'entry.1472444083'; 
+                opt2.value = '需要輪椅空間安排';
+                specialContainer.appendChild(opt2);
+
+                wheelchairQty.setAttribute('name', 'entry.2020914521');
+            } else {
+                wheelchairQty.removeAttribute('name');
+            }
+
+            // 3. 填補預設值，確保 Google 表單不因空值拒收
+            const eInviteVal = document.getElementById('eInvite').value;
+            const contactInput = document.getElementById('contactInput');
+            if (eInviteVal === '不需要電子喜帖' || !contactInput.value.trim()) {
+                contactInput.value = '無';
+            }
+
+            const blessingInput = document.getElementById('blessingInput');
+            if (!blessingInput.value.trim()) {
+                blessingInput.value = '祝福新婚快樂！';
+            }
+
+            // 4. 更新 UI 狀態
+            submitted = true;
+            const submitBtn = form.querySelector('button[type="submit"]');
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.innerText = '傳送中，請稍候...';
+            }
+
+            // 5. 瀏覽器本地備份
+            try {
+                const backupData = {
+                    timestamp: new Date().toISOString(),
+                    names: consolidatedNames,
+                    total: document.getElementById('totalAttendees').value,
+                    phone: form.querySelector('input[name="entry.421418752"]')?.value || '',
+                    relationship: form.querySelector('select[name="entry.1387496334"]')?.value || ''
+                };
+                localStorage.setItem('nj_wedding_rsvp_backup', JSON.stringify(backupData));
+            } catch(e) {}
+
+            // 6. 平行發送備用非同步請求
+            try {
+                const formData = new FormData(form);
+                fetch(form.action, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    body: new URLSearchParams(formData)
+                }).catch(() => {});
+            } catch(e) {}
+
+            // 7. 切換感謝畫面
+            setTimeout(() => {
+                showThankYou();
+            }, 800);
+
+            // 允許原生表單同步提交至 hidden_iframe (不被電腦版瀏覽器阻擋)
+            return true;
+        }
+
+        function showThankYou() {
+            document.getElementById('formContent').style.display = 'none';
+            document.getElementById('thankYouMessage').classList.remove('hidden');
+            document.getElementById('rsvp').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        setInterval(() => {
+            const now = new Date();
+            const weddingDate = new Date("2027-09-11T09:30:00");
+            const diff = weddingDate - now;
+            const cd = document.getElementById("countdown");
+            if(diff > 0) {
+                const d = Math.floor(diff / 86400000);
+                const h = Math.floor((diff % 86400000) / 3600000);
+                const m = Math.floor((diff % 3600000) / 60000);
+                const s = Math.floor((diff % 60000) / 1000);
+                cd.innerText = `倒數 ${d}天 ${h}時${m}分${s}秒`;
+            } else {
+                cd.innerText = "恭喜新婚！";
+            }
+        }, 1000);
+
+        (function initPetals() {
+            const canvas = document.getElementById('particleCanvas');
+            const ctx = canvas.getContext('2d');
+            let width = canvas.width = window.innerWidth;
+            let height = canvas.height = window.innerHeight;
+
+            window.addEventListener('resize', () => {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            });
+
+            const numPetals = 22;
+            const petals = [];
+
+            for (let i = 0; i < numPetals; i++) {
+                petals.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    size: Math.random() * 8 + 6,
+                    speedY: Math.random() * 0.8 + 0.4,
+                    speedX: Math.random() * 0.5 - 0.25,
+                    angle: Math.random() * 360,
+                    spin: Math.random() * 0.02 - 0.01,
+                    color: ['rgba(229, 200, 190, 0.4)', 'rgba(212, 196, 183, 0.4)', 'rgba(242, 225, 218, 0.5)'][Math.floor(Math.random() * 3)]
+                });
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, width, height);
+                petals.forEach(p => {
+                    p.y += p.speedY;
+                    p.x += p.speedX;
+                    p.angle += p.spin;
+
+                    if (p.y > height + 20) p.y = -20;
+                    if (p.x > width + 20) p.x = -20;
+                    if (p.x < -20) p.x = width + 20;
+
+                    ctx.save();
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate(p.angle);
+                    ctx.fillStyle = p.color;
+                    ctx.beginPath();
+                    ctx.ellipse(0, 0, p.size, p.size / 2, Math.PI / 4, 0, 2 * Math.PI);
+                    ctx.fill();
+                    ctx.restore();
+                });
+                requestAnimationFrame(animate);
+            }
+            animate();
+        })();
+    </script>
+</body>
+</html>
